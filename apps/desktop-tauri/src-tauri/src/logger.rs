@@ -28,7 +28,14 @@ pub fn log_dir() -> Option<PathBuf> {
 /// Redacts values that look like credentials. Pure function, unit tested.
 pub fn redact(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
+    let mut redact_next = false;
     for token in input.split_inclusive(|c: char| c.is_whitespace() || c == '&' || c == ';') {
+        if redact_next {
+            out.push_str("[redacted]");
+            if token.ends_with([' ', '\t', '&', ';']) { out.push(token.chars().last().unwrap()); }
+            redact_next = false;
+            continue;
+        }
         let lower = token.to_ascii_lowercase();
         let sensitive = [
             "password",
@@ -47,6 +54,7 @@ pub fn redact(input: &str) -> String {
             if let Some(eq) = token.find(['=', ':']) {
                 out.push_str(&token[..=eq]);
                 out.push_str("[redacted]");
+                redact_next = token[eq + 1..].trim().is_empty();
                 if token.ends_with([' ', '\t', '&', ';']) {
                     out.push(token.chars().last().unwrap());
                 }
