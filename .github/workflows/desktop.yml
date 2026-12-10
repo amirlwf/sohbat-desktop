@@ -1,0 +1,30 @@
+name: Desktop
+"on": [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build web client
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Build Windows packages
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm ci
+          npm run check
+          npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sohbat-desktop-windows
+          path: apps/desktop/release/*.exe
