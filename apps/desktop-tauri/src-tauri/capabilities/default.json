@@ -1,0 +1,1 @@
+{"$schema":"../gen/schemas/desktop-schema.json","description":"SohBat main window capability","identifier":"default","permissions":["core:default","allow-set-app-icon","allow-set-call-active","allow-open-mic-settings"],"windows":["main"]}

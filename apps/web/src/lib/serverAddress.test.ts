@@ -36,5 +36,6 @@ test('default api url is same-origin on a SohBat server, local in apps/dev', () 
   assert.equal(getDefaultApiUrl(undefined, loc('http:', '203.0.113.10', '8080', 'http://203.0.113.10:8080')), 'http://203.0.113.10:8080');
   assert.equal(getDefaultApiUrl(undefined, loc('http:', '127.0.0.1', '54321', 'http://127.0.0.1:54321')), 'http://localhost:8787');
   assert.equal(getDefaultApiUrl(undefined, loc('https:', 'localhost', '', 'https://localhost')), 'http://localhost:8787');
+  assert.equal(getDefaultApiUrl(undefined, loc('http:', 'tauri.localhost', '', 'http://tauri.localhost')), 'http://localhost:8787');
   assert.equal(getDefaultApiUrl('https://api.example.com', loc('https:', 'voice.example.com', '', 'https://voice.example.com')), 'https://api.example.com');
 });

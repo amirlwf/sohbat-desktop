@@ -94,7 +94,13 @@ export function getDefaultApiUrl(
     }
   }
   if (location && (location.protocol === 'http:' || location.protocol === 'https:')) {
-    const localHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    // Tauri serves the bundled client from tauri.localhost on Windows; that
+    // is the app shell, not a SohBat server, so keep the local default and
+    // let the user enter their own server address.
+    const localHost =
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1' ||
+      location.hostname === 'tauri.localhost';
     if (!localHost || location.port === '8787') return location.origin;
   }
   return DEFAULT_API_URL;
