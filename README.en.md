@@ -18,7 +18,7 @@ installer (`setup`) and portable (`portable`).
 ## How to connect
 
 1. Install and open the app; allow microphone access.
-2. Enter the server address; the default is `https://sohbat.dpdns.org`,
+2. Enter the server address; the default is آدرس سرور خودت,
    editable on the login screen or in settings.
 3. Register or sign in. The first account on a server becomes its admin.
 4. The admin creates communities and voice channels and shares invite codes;
