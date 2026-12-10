@@ -33,7 +33,7 @@ pub fn redact(input: &str) -> String {
         if redact_next {
             out.push_str("[redacted]");
             if token.ends_with([' ', '\t', '&', ';']) { out.push(token.chars().last().unwrap()); }
-            redact_next = false;
+            redact_next = token.to_ascii_lowercase().contains("bearer");
             continue;
         }
         let lower = token.to_ascii_lowercase();
