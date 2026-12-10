@@ -24,13 +24,13 @@ jobs:
         run: npm test
       - name: Rust tests
         working-directory: apps/desktop-tauri
-        run: cargo test --manifest-path src-tauri/Cargo.toml
+        run: cargo test --manifest-path src-tauri/Cargo.toml 2>&1 | Tee-Object build.log; if ($LASTEXITCODE -ne 0) { $e=(Get-Content build.log -Tail 40) -join '%0A'; Write-Output "::error::$e"; exit 1 }
       - name: Install Tauri CLI
         working-directory: apps/desktop-tauri
         run: npm install
       - name: Build Windows NSIS installer
         working-directory: apps/desktop-tauri
-        run: npx tauri build --bundles nsis
+        run: npx tauri build --bundles nsis 2>&1 | Tee-Object build.log; if ($LASTEXITCODE -ne 0) { $e=(Get-Content build.log -Tail 40) -join '%0A'; Write-Output "::error::$e"; exit 1 }
       - uses: actions/upload-artifact@v4
         with:
           name: sohbat-desktop-tauri-windows
