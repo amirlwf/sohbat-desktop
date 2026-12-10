@@ -1,71 +1,47 @@
-# SohBat Desktop 0.1
+[English](README.en.md)
 
-Electron shell around the SohBat web client (`../web`). Package version is
-`0.1.0`; the displayed app version is **0.1**.
+<p align="center"><img src="assets/logo.png" alt="SohBat" width="520"></p>
 
-This app is independent from the Android app and can be published as its
-own repository. In a standalone desktop repository, include the web client
-source next to this folder (or a prebuilt `web-dist`) because the package
-bundles `../web/dist` as an extra resource. It has no Android dependency.
+# صحبت | SohBat — دسکتاپ
 
-## Run locally
+نسخه دسکتاپ **صحبت**؛ اپ ارتباط صوتی برای گیم، با رابط فارسی و راست‌چین.
+بستن یا کوچک کردن پنجره، تماس را قطع نمی‌کند؛ اپ به سینی سیستم می‌رود و
+صدا در پس‌زمینه ادامه پیدا می‌کند.
 
-```bash
-npm install
-npm start        # builds ../web first, then launches Electron
-```
+**نسخه 0.1** · نام نصب: `SohBat` · ویندوز
 
-The bundled web build is served by the main process from `127.0.0.1` on an
-ephemeral port. That keeps the API's localhost CORS rule satisfied and gives
-the renderer a secure context for microphone access. The API itself is not
-bundled; the web client still talks to its configured API URL
-(default `http://localhost:8787`).
+## دانلود
 
-## Background voice behavior
+آخرین نسخه از بخش [Releases](https://github.com/amirlwf/sohbat-desktop/releases)
+قابل دانلود است: نصب‌کننده (`setup`) و نسخه بدون نصب (`portable`).
 
-- Closing the window or minimizing it **hides SohBat to the system tray**.
-  The renderer is not destroyed and `backgroundThrottling` is disabled, so
-  the LiveKit voice connection and audio keep running while hidden.
-- The tray menu (Persian) has: نمایش صحبت (show), باز کردن پوشه لاگ‌ها
-  (open logs folder), and خروج (quit). Only Quit actually exits.
-- Single-instance lock: launching SohBat again focuses the existing window.
-- Global push-to-talk shortcut: `Control+Shift+Space`. It sends the IPC
-  event `sohbat:push-to-talk` to the renderer. The web client can subscribe
-  via `window.sohbatDesktop.onPushToTalk(callback)` (exposed by
-  `preload.cjs`); the same signal is re-dispatched as a DOM `CustomEvent`
-  named `sohbat:push-to-talk`. If the shortcut cannot be registered (for
-  example another app owns it), the app keeps running and logs a warning.
+## چطور وصل می‌شوم؟
 
-## Logging
+1. اپ را نصب و باز کن؛ اجازه میکروفون را بده.
+2. آدرس سرور را وارد کن؛ سرور پیش‌فرض `https://sohbat.dpdns.org` است و
+   در صفحه ورود یا تنظیمات قابل تغییر است.
+3. ثبت‌نام یا وارد شو. اولین حساب هر سرور، ادمین آن سرور می‌شود.
+4. ادمین جمع و کانال صوتی می‌سازد و کد دعوت می‌دهد؛ بقیه با کد دعوت عضو می‌شوند.
+5. وارد کانال صوتی شو و صحبت کن.
 
-Structured JSON Lines logs are written locally to
-`<userData>/logs/sohbat.log` (for example
-`%APPDATA%/SohBat/logs/sohbat.log` on Windows,
-`~/.config/SohBat/logs/sohbat.log` on Linux).
+فقط ادمین می‌تواند جمع، کانال و دعوت بسازد و نقش کاربران را مدیریت کند.
 
-- Each file is capped at 1 MB and rotated (`sohbat.log.1` … `.3`).
-- Captured: app start, static server, tray/shortcut failures, main-process
-  `uncaughtException`/`unhandledRejection`, renderer crash
-  (`render-process-gone`), window unresponsive/responsive, child process
-  exits.
-- Tokens, passwords, secrets, authorization headers, and Bearer tokens are
-  redacted before anything is written. Logs never leave the device.
-- Tray menu item «باز کردن پوشه لاگ‌ها» opens the logs folder.
+## تماس در پس‌زمینه
 
-## Icon
+- بستن پنجره یعنی رفتن به سینی سیستم، نه قطع تماس؛ فقط «خروج» از منوی
+  سینی اپ را کامل می‌بندد.
+- میانبر سراسری `Control+Shift+Space` برای Push-to-Talk.
+- نمایش کیفیت واقعی اتصال: پینگ، جیتر و پکت‌لاس.
+- لاگ هوشمند خطاها روی سیستم، بدون ذخیره رمز یا توکن.
 
-`build/icon.png` and `assets/icon.png` are copies of the chosen brand app
-icon `../../assets/brand/sohbat-app-icon.png` (orange symbol). Refresh with
-`npm run icon`. electron-builder derives the Windows `.ico` from the PNG.
-
-## Build packages
+## ساخت از سورس
 
 ```bash
-npm run dist:linux   # Linux AppImage -> release/SohBat-0.1.AppImage
-npm run dist:win     # Windows NSIS installer + portable exe
-npm run pack         # unpacked app directory (no installer)
+cd apps/web && npm ci && npm run build
+cd ../desktop && npm ci && npm start
 ```
 
-Each dist script rebuilds `../web` first and bundles `../web/dist` as an
-extra resource (`web-dist`). Building Windows targets on Linux requires
-Wine; without it, build `dist:win` on a Windows machine or CI runner.
+## ریپوهای مرتبط
+
+- [SohBat Android](https://github.com/amirlwf/sohbat-android) — نسخه اندروید نیتیو
+- [SohBat](https://github.com/amirlwf/sohbat) — سرور، پنل و نصب یک‌خطی
